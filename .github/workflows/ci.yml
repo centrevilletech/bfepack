@@ -76,8 +76,8 @@ jobs:
       - name: Run each target for 60 seconds from the invented seeds
         run: |
           for target in reader manifest; do
-            mkdir -p "/tmp/corpus/$target"
-            cp fuzz/seeds/$target/* "/tmp/corpus/$target/"
-            cargo +nightly fuzz run "$target" "/tmp/corpus/$target" -- \
+            mkdir -p "$RUNNER_TEMP/corpus/$target"
+            cp fuzz/seeds/$target/* "$RUNNER_TEMP/corpus/$target/"
+            cargo +nightly fuzz run "$target" "$RUNNER_TEMP/corpus/$target" -- \
               -max_total_time=60 -rss_limit_mb=2048 -malloc_limit_mb=1024 -timeout=10 -max_len=262144
           done

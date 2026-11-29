@@ -2,7 +2,7 @@
 
 ## v0.1.0
 
-The first release of `bfepack`, a command line tool to pack, unpack, list and
+The initial release of `bfepack`, a command line tool to pack, unpack, list and
 verify Battlefront Eternal content packs (`.bfepack`), and the Rust library
 behind it. It uses the Battlefront Eternal app's own pack code, so it reads
 and writes exactly the files the app's EXPORT CONTENT and IMPORT CONTENT do.

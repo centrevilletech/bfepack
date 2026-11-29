@@ -130,7 +130,7 @@ A pack is a ZIP archive (ZIP64 past 4 GiB) of stored, uncompressed entries.
 Its first entry, `bfe-content-manifest.json`, lists every file of the game's
 prepared folder with its size and SHA-256. Files that share their bytes (hard
 links, names differing only in case) are stored once and listed as aliases of
-the first. A pack of both games has a small index there instead, and each
+the stored one. A pack of both games has a small index there instead, and each
 game's one-game pack whole under `swbf1/` and `swbf2/`. Every entry also
 carries its ZIP CRC-32. [FORMAT.md](FORMAT.md) describes the format completely,
 with what a reader must refuse, and [docs/](docs) has diagrams of both layouts

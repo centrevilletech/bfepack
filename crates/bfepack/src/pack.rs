@@ -398,7 +398,7 @@ fn plan_game(
     let total: u64 = files.iter().map(|f| f.2).sum();
 
     // Size, time and hashes of every file; hard links and case variants become aliases of
-    // the first path.
+    // the earliest path.
     let mut records: Vec<ManifestFile> = Vec::new();
     let mut crcs: BTreeMap<String, u32> = BTreeMap::new();
     let mut inodes: BTreeMap<FileKey, usize> = BTreeMap::new();

@@ -20,7 +20,7 @@ fn options(games: &[Game]) -> PackOptions {
     }
 }
 
-/// The invented 2004 game with a second map whose ground file is a hard link of the first's.
+/// The invented 2004 game with a second map whose ground file is a hard link of zz1's.
 fn linked_game1() -> Vec<F> {
     let mut files = game1();
     files.push(f("maps/zz2/map.json", b"{\"map\":\"zz2\"}"));
@@ -172,7 +172,7 @@ fn the_same_content_and_time_give_the_same_bytes() {
         create_pack(&content, &a, &options(&games), &mut |_| Ok(())).unwrap();
         create_pack(&content, &b, &options(&games), &mut |_| Ok(())).unwrap();
         assert_eq!(fs::read(&a).unwrap(), fs::read(&b).unwrap());
-        // The manifest (or index) is the first entry.
+        // The manifest (or index) leads the archive.
         let bytes = fs::read(&a).unwrap();
         assert_eq!(&bytes[30..30 + 25], b"bfe-content-manifest.json");
         fs::remove_file(&a).unwrap();

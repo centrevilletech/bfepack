@@ -13,14 +13,14 @@ The words MUST, MUST NOT and SHOULD are used as in RFC 2119.
 
 - A pack is a ZIP archive (PKWARE APPNOTE 6.3), with ZIP64 records once it passes
   the 32-bit limits. Writers store every entry uncompressed.
-- The first entry is `bfe-content-manifest.json`. In a pack of one game it is the
+- The top entry is `bfe-content-manifest.json`. In a pack of one game it is the
   game's manifest: every file of the game's prepared folder with its size and
   SHA-256. In a pack of several games it is a small index, and each game's
   one-game pack sits whole under a folder named after the game (`swbf1/`,
   `swbf2/`).
 - Files that share their bytes (hard links, and names that differ only in letter
   case) are stored once. The other names are listed in the manifest as aliases of
-  the first.
+  the stored one.
 
 There are three kinds of pack:
 
@@ -30,7 +30,7 @@ There are three kinds of pack:
 | One game, 2005 | `battlefront-eternal-swbf2-content` | 1 | app versions after preview 393, `bfepack` |
 | Both games | `battlefront-eternal-content-pack` | 2 | app versions after preview 393, `bfepack` |
 
-Preview 393 and earlier read only the first kind. They decline the other two
+Preview 393 and earlier read only the one-game 2004 kind. They decline the other two
 before writing anything (their message is "Not prepared game content: ...").
 
 ## 2. Layout
@@ -148,7 +148,7 @@ Each record of `files`:
 | `hardlink` | only for an alias: `true` for a hard link, `false` for a name that differs from its target only in letter case |
 | `sha256` | the SHA-256 of its bytes, 64 lowercase hexadecimal digits |
 
-A writer lists every file once. The first path (in sorted order) of a set of hard
+A writer lists every file once. The earliest path (in sorted order) of a set of hard
 links, or of names equal when compared without regard to case, is stored; every
 later one is an alias of it, with the same `size` and `sha256`. Readers MUST
 ignore members they do not know.
