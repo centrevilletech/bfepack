@@ -56,6 +56,9 @@ pub struct Pack<R> {
     pub(crate) entries: BTreeMap<String, ZipEntry>,
     pub(crate) sections: Vec<Section>,
     pub(crate) index: Option<PackIndex>,
+    /// Where the pack file is, when it was opened by path: an unpack never replaces the folder
+    /// holding it.
+    pub(crate) source: Option<std::path::PathBuf>,
 }
 
 impl Pack<File> {
@@ -63,7 +66,9 @@ impl Pack<File> {
     pub fn open(path: &Path) -> Result<Self> {
         let file = File::open(path)
             .map_err(|e| Error::io(format!("Failed to open archive {}: {e}", path.display())))?;
-        Self::read(file)
+        let mut pack = Self::read(file)?;
+        pack.source = crate::fsutil::physical(path).ok();
+        Ok(pack)
     }
 }
 
@@ -144,6 +149,7 @@ impl<R: Read + Seek> Pack<R> {
             entries,
             sections,
             index,
+            source: None,
         })
     }
 

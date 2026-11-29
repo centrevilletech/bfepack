@@ -200,9 +200,28 @@ fn unpack_keeps_an_existing_folder_unless_asked_to_replace_it() {
         replace: true,
         ..UnpackOptions::default()
     };
+    // A folder that is not a content folder is never replaced, even when asked.
+    let err = pack.unpack(&dest, &replace, &mut |_| Ok(())).unwrap_err();
+    assert_eq!(err.kind(), ErrorKind::Destination);
+    assert_eq!(fs::read(dest.join("keep.txt")).unwrap(), b"mine");
+    // A content folder is, when asked: an earlier unpack with a stray file.
+    fs::remove_dir_all(&dest).unwrap();
+    pack.unpack(&dest, &UnpackOptions::default(), &mut |_| Ok(()))
+        .unwrap();
+    fs::write(dest.join("maps").join("stray.txt"), b"old").unwrap();
     pack.unpack(&dest, &replace, &mut |_| Ok(())).unwrap();
-    assert!(!dest.join("keep.txt").exists());
+    assert!(!dest.join("maps").join("stray.txt").exists());
     assert_eq!(content_tree(&dest), content_tree(&content));
+    // Never the folder that holds the pack itself.
+    let inner = dest.join("maps").join("again.bfepack");
+    fs::copy(&out, &inner).unwrap();
+    let err = Pack::open(&inner)
+        .unwrap()
+        .unpack(&dest, &replace, &mut |_| Ok(()))
+        .unwrap_err();
+    assert_eq!(err.kind(), ErrorKind::Destination);
+    assert!(inner.exists());
+    fs::remove_file(&inner).unwrap();
     // An empty folder is simply used.
     let empty = s.path().join("empty");
     fs::create_dir_all(&empty).unwrap();

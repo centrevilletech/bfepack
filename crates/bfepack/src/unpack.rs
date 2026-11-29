@@ -15,8 +15,8 @@ use serde::Serialize;
 
 use crate::error::{Error, Result};
 use crate::fsutil::{
-    absolute, check_disk_space_with, links_work, outside_prepared_content, random_hex_suffix,
-    try_lock,
+    absolute, check_disk_space_with, holds_prepared_tree, links_work, outside_prepared_content,
+    physical, random_hex_suffix, try_lock,
 };
 use crate::manifest::{safe_path_for, Game, RECEIPT_NAME, SWBF2_MARKER_BODY, SWBF2_MARKER_FILE};
 use crate::read::{Pack, Section};
@@ -113,6 +113,26 @@ impl<R: Read + Seek> Pack<R> {
                 if !empty && !options.replace {
                     return Err(Error::destination(format!(
                         "{} already exists and is not empty. Choose a new folder, or ask to replace it.",
+                        dest.display()
+                    )));
+                }
+                // Only a content folder is ever replaced, and never the one holding the pack.
+                if !empty
+                    && !holds_prepared_tree(&dest)
+                    && !holds_prepared_tree(&Game::Swbf2.dir_in(&dest))
+                {
+                    return Err(Error::destination(format!(
+                        "{} is not a content folder, so it is not replaced. Choose a new folder.",
+                        dest.display()
+                    )));
+                }
+                let inside = physical(&dest)
+                    .ok()
+                    .zip(self.source.as_ref())
+                    .is_some_and(|(dir, file)| file.starts_with(dir));
+                if !empty && inside {
+                    return Err(Error::destination(format!(
+                        "The pack is inside {}, so that folder is not replaced. Choose a new folder.",
                         dest.display()
                     )));
                 }
