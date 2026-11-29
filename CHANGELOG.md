@@ -16,7 +16,8 @@ and writes exactly the files the app's EXPORT CONTENT and IMPORT CONTENT do.
 - `bfepack unpack <pack> <folder>`: stages a new folder, checks everything,
   then renames it into place, laid out as the app's import lays it out; shared
   files become hard links where the drive takes them; an existing folder is
-  replaced only when asked (`--replace`).
+  replaced only when asked (`--replace`), and only when it is a content
+  folder.
 - `bfepack pack <content-folder> <pack>`: one game or both, byte for byte the
   file the app's export writes from the same folder; `--created` or
   `SOURCE_DATE_EPOCH` make it reproducible.

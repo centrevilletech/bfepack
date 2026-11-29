@@ -30,9 +30,10 @@ Options:
   --json             Print one JSON document on standard output (for scripts)
   --game <game>      swbf1 (or 2004), swbf2 (or 2005), or both. pack: the games to pack
                      (default: every prepared game). unpack, list: only these games
-  --replace          unpack: replace a folder that exists and is not empty (the old folder
-                     is removed only after the new one is in place)
-  --copy             unpack: copy shared files instead of making hard links
+  --replace          unpack: replace a content folder that exists (only a content folder,
+                     never the one holding the pack; the old folder is removed only after
+                     the new one is in place)
+  --copy            unpack: copy shared files instead of making hard links
   --force            pack: replace an existing pack file
   --created <time>   pack: record this time (2026-11-29T12:00:00.000Z) instead of now;
                      SOURCE_DATE_EPOCH is used when it is set

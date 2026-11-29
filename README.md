@@ -101,7 +101,7 @@ An app version whose tools carry other versions prepares the content again, or
 | --- | --- | --- |
 | `--json` | all | print one JSON document on standard output, also for errors (`{"ok": false, "error": {"kind", "message", "exitCode"}}`) |
 | `--game <game>` | `pack`, `unpack`, `list` | `swbf1` or `2004`, `swbf2` or `2005`, or `both`; may be given twice |
-| `--replace` | `unpack` | replace a destination folder that exists and is not empty; the old folder is removed only after the new one is in place |
+| `--replace` | `unpack` | replace a content folder that exists (only a content folder, and never the one holding the pack); the old folder is removed only after the new one is in place |
 | `--copy` | `unpack` | copy shared files instead of making hard links |
 | `--force` | `pack` | replace an existing file, if it is empty or a pack |
 | `--created <time>` | `pack` | record this time (`2026-11-29T12:00:00.000Z`) instead of now; `SOURCE_DATE_EPOCH` (seconds) is used when set, so the same folder gives the same file |

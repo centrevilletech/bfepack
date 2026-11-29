@@ -27,8 +27,8 @@ use crate::Progress;
 /// How to unpack.
 #[derive(Debug, Clone, Default)]
 pub struct UnpackOptions {
-    /// Replace a destination folder that exists and is not empty. The old folder is removed
-    /// only after the new one is in place.
+    /// Replace a destination that is a content folder already (never another folder, never
+    /// the one holding the pack). The old folder is removed only after the new one is in place.
     pub replace: bool,
     /// Only these games (all the pack holds when empty).
     pub games: Vec<Game>,
