@@ -1,0 +1,33 @@
+[package]
+name = "bfepack-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+license = "GPL-3.0-only"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+serde_json = "1"
+
+[dependencies.bfepack]
+path = "../crates/bfepack"
+
+[workspace]
+members = ["."]
+
+[profile.release]
+debug-assertions = true
+overflow-checks = true
+
+[[bin]]
+name = "reader"
+path = "fuzz_targets/reader.rs"
+doc = false
+
+[[bin]]
+name = "manifest"
+path = "fuzz_targets/manifest.rs"
+doc = false

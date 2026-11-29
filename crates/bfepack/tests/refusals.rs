@@ -379,3 +379,34 @@ fn refuses_inconsistent_packs_of_several_games() {
     entries.extend(game_entries("swbf2/", &manifest_value(F2, &g2), &g2));
     refused(zip(&entries), "Unsupported or invalid content export");
 }
+
+/// Writes the fuzzing seeds (invented packs and manifests) into `fuzz/seeds`:
+/// `cargo test --test refusals -- --ignored write_fuzz_seeds`.
+#[test]
+#[ignore]
+fn write_fuzz_seeds() {
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../fuzz/seeds");
+    let reader = root.join("reader");
+    let manifest = root.join("manifest");
+    std::fs::create_dir_all(&reader).unwrap();
+    std::fs::create_dir_all(&manifest).unwrap();
+    let mut g1 = game1();
+    g1.push(alias(
+        "maps/zz1/copy.bin",
+        b"invented ground bytes",
+        "maps/zz1/ground.bin",
+    ));
+    std::fs::write(reader.join("one-game-2004.bfepack"), one_game(F1, &g1)).unwrap();
+    std::fs::write(reader.join("one-game-2005.bfepack"), one_game(F2, &game2())).unwrap();
+    std::fs::write(reader.join("both-games.bfepack"), both_games(&g1, &game2())).unwrap();
+    std::fs::write(
+        manifest.join("2004.json"),
+        serde_json::to_vec(&manifest_value(F1, &g1)).unwrap(),
+    )
+    .unwrap();
+    std::fs::write(
+        manifest.join("2005.json"),
+        serde_json::to_vec(&manifest_value(F2, &game2())).unwrap(),
+    )
+    .unwrap();
+}
