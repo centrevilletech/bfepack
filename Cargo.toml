@@ -1,0 +1,16 @@
+[workspace]
+resolver = "2"
+members = ["crates/bfepack", "crates/bfepack-cli"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+license = "GPL-3.0-only"
+repository = "https://github.com/centrevilletech/bfepack"
+homepage = "https://battlefronteternal.com"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

@@ -1,0 +1,29 @@
+[package]
+name = "bfepack"
+description = "Read, verify, list, extract and create Battlefront Eternal content packs (.bfepack)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme = "../../README.md"
+keywords = ["bfepack", "battlefront", "archive", "zip64"]
+categories = ["compression", "filesystem"]
+
+[dependencies]
+crc32fast = "1"
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+fs4 = { version = "1.1", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+sha2 = "0.10"
+
+[target.'cfg(windows)'.dependencies]
+winapi-util = "0.1"
+
+[dev-dependencies]
+flate2 = "1"
+crc32fast = "1"
+serde_json = { version = "1", features = ["float_roundtrip"] }
+sha2 = "0.10"
