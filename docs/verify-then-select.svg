@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 600" width="760" height="600" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <title>Importing a .bfepack: verify, then select</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#52606d"/>
+    </marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b83232"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="760" height="600" fill="#ffffff"/>
+  <text x="20" y="32" font-size="18" font-weight="bold" fill="#1f2933">Importing a pack: verify, then select</text>
+  <g fill="#eef2f7" stroke="#52606d">
+    <rect x="40" y="56" width="430" height="52" rx="8"/>
+    <rect x="40" y="136" width="430" height="52" rx="8"/>
+    <rect x="40" y="216" width="430" height="52" rx="8"/>
+    <rect x="40" y="296" width="430" height="52" rx="8"/>
+    <rect x="40" y="376" width="430" height="52" rx="8"/>
+    <rect x="40" y="456" width="430" height="52" rx="8"/>
+  </g>
+  <rect x="40" y="536" width="430" height="44" rx="8" fill="#e3f4ea" stroke="#2f855a" stroke-width="2"/>
+  <text x="56" y="78" font-weight="bold" fill="#1f2933">1. Open and check the pack</text>
+  <text x="56" y="98" fill="#52606d" font-size="12">directory, entry kinds, paths, aliases, sizes, counts, versions</text>
+  <text x="56" y="158" font-weight="bold" fill="#1f2933">2. Stage in a new hidden folder</text>
+  <text x="56" y="178" fill="#52606d" font-size="12">beside the destination; free space checked first</text>
+  <text x="56" y="238" font-weight="bold" fill="#1f2933">3. Stream every stored file</text>
+  <text x="56" y="258" fill="#52606d" font-size="12">size, CRC-32 and SHA-256 checked as the bytes pass</text>
+  <text x="56" y="318" font-weight="bold" fill="#1f2933">4. Restore shared files</text>
+  <text x="56" y="338" fill="#52606d" font-size="12">hard links where the drive takes them, copies elsewhere</text>
+  <text x="56" y="398" font-weight="bold" fill="#1f2933">5. Write each game's receipt</text>
+  <text x="56" y="418" fill="#52606d" font-size="12">.bfe-import.json (the app also checks the 2005 folder is complete)</text>
+  <text x="56" y="478" font-weight="bold" fill="#1f2933">6. Rename the folder into place</text>
+  <text x="56" y="498" fill="#52606d" font-size="12">only now does a finished folder appear</text>
+  <text x="56" y="563" font-weight="bold" fill="#2f855a">7. Select it (the app) or use it (bfepack unpack)</text>
+  <g stroke="#52606d" stroke-width="1.5" marker-end="url(#a)">
+    <line x1="255" y1="108" x2="255" y2="134"/>
+    <line x1="255" y1="188" x2="255" y2="214"/>
+    <line x1="255" y1="268" x2="255" y2="294"/>
+    <line x1="255" y1="348" x2="255" y2="374"/>
+    <line x1="255" y1="428" x2="255" y2="454"/>
+    <line x1="255" y1="508" x2="255" y2="534"/>
+  </g>
+  <rect x="506" y="56" width="240" height="72" rx="8" fill="#fdecec" stroke="#b83232"/>
+  <text x="520" y="80" font-weight="bold" fill="#b83232">Refused</text>
+  <text x="520" y="100" fill="#1f2933" font-size="12">nothing was written</text>
+  <text x="520" y="118" fill="#1f2933" font-size="12">exit 3</text>
+  <rect x="506" y="216" width="240" height="132" rx="8" fill="#fdecec" stroke="#b83232"/>
+  <text x="520" y="240" font-weight="bold" fill="#b83232">Damaged, full or stopped</text>
+  <text x="520" y="262" fill="#1f2933" font-size="12">the staging folder is removed;</text>
+  <text x="520" y="280" fill="#1f2933" font-size="12">the content in use is unchanged</text>
+  <text x="520" y="302" fill="#1f2933" font-size="12">exit 1 (damaged), 4 (space)</text>
+  <text x="520" y="324" fill="#1f2933" font-size="12">an interrupted run's folder is</text>
+  <text x="520" y="340" fill="#1f2933" font-size="12">removed by the next one</text>
+  <g stroke="#b83232" stroke-width="1.5" marker-end="url(#r)" fill="none">
+    <line x1="470" y1="82" x2="504" y2="82"/>
+    <line x1="470" y1="162" x2="504" y2="240"/>
+    <line x1="470" y1="242" x2="504" y2="262"/>
+    <line x1="470" y1="322" x2="504" y2="300"/>
+    <path d="M470,402 C488,402 492,346 504,334"/>
+  </g>
+</svg>

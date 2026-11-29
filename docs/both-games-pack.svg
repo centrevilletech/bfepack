@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" width="760" height="520" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <title>Layout of a both-games .bfepack</title>
+  <rect x="0" y="0" width="760" height="520" fill="#ffffff"/>
+  <text x="20" y="32" font-size="18" font-weight="bold" fill="#1f2933">Pack of both games (stored ZIP, ZIP64)</text>
+  <text x="20" y="54" fill="#52606d">format battlefront-eternal-content-pack, version 2</text>
+  <rect x="20" y="72" width="440" height="56" rx="6" fill="#fff4e0" stroke="#c77700" stroke-width="2"/>
+  <text x="34" y="96" font-weight="bold" fill="#1f2933">bfe-content-manifest.json</text>
+  <text x="34" y="116" fill="#52606d">first entry: the index</text>
+  <rect x="20" y="140" width="440" height="140" rx="8" fill="#ffffff" stroke="#3e7cb1" stroke-width="2"/>
+  <text x="34" y="162" font-weight="bold" fill="#3e7cb1">swbf1/: the Battlefront (2004) one-game pack</text>
+  <rect x="34" y="172" width="412" height="30" rx="5" fill="#fff4e0" stroke="#c77700"/>
+  <text x="46" y="192" fill="#1f2933">swbf1/bfe-content-manifest.json</text>
+  <rect x="34" y="208" width="412" height="30" rx="5" fill="#eef2f7" stroke="#52606d"/>
+  <text x="46" y="228" fill="#1f2933">swbf1/.prepare.json</text>
+  <rect x="34" y="244" width="412" height="30" rx="5" fill="#eef2f7" stroke="#52606d"/>
+  <text x="46" y="264" fill="#1f2933">swbf1/common/..., swbf1/maps/..., swbf1/audio/...</text>
+  <rect x="20" y="292" width="440" height="140" rx="8" fill="#ffffff" stroke="#2f855a" stroke-width="2"/>
+  <text x="34" y="314" font-weight="bold" fill="#2f855a">swbf2/: the Battlefront II (2005) one-game pack</text>
+  <rect x="34" y="324" width="412" height="30" rx="5" fill="#fff4e0" stroke="#c77700"/>
+  <text x="46" y="344" fill="#1f2933">swbf2/bfe-content-manifest.json</text>
+  <rect x="34" y="360" width="412" height="30" rx="5" fill="#eef2f7" stroke="#52606d"/>
+  <text x="46" y="380" fill="#1f2933">swbf2/.prepare-swbf2.json</text>
+  <rect x="34" y="396" width="412" height="30" rx="5" fill="#eef2f7" stroke="#52606d"/>
+  <text x="46" y="416" fill="#1f2933">swbf2/common/..., swbf2/maps/..., swbf2/sound/...</text>
+  <rect x="20" y="446" width="440" height="44" rx="6" fill="#f5f5f5" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+  <text x="34" y="473" fill="#1f2933">central directory, ZIP64 end record + locator, end record</text>
+  <rect x="490" y="72" width="250" height="208" rx="6" fill="#ffffff" stroke="#c77700" stroke-width="1.5"/>
+  <text x="504" y="96" font-weight="bold" fill="#1f2933">index</text>
+  <text x="504" y="120" fill="#1f2933" font-family="Menlo, Consolas, monospace" font-size="12">format, version: 2,</text>
+  <text x="504" y="140" fill="#1f2933" font-family="Menlo, Consolas, monospace" font-size="12">created,</text>
+  <text x="504" y="160" fill="#1f2933" font-family="Menlo, Consolas, monospace" font-size="12">games: [</text>
+  <text x="514" y="180" fill="#1f2933" font-family="Menlo, Consolas, monospace" font-size="12">{family: swbf1,</text>
+  <text x="514" y="200" fill="#1f2933" font-family="Menlo, Consolas, monospace" font-size="12"> files, bytes, stored},</text>
+  <text x="514" y="220" fill="#1f2933" font-family="Menlo, Consolas, monospace" font-size="12">{family: swbf2, ...}</text>
+  <text x="504" y="240" fill="#1f2933" font-family="Menlo, Consolas, monospace" font-size="12">]</text>
+  <text x="504" y="266" fill="#52606d" font-size="12">must match each manifest</text>
+  <line x1="460" y1="100" x2="490" y2="100" stroke="#c77700" stroke-width="1.5"/>
+  <text x="490" y="320" fill="#52606d" font-size="12">Files shared inside a game are</text>
+  <text x="490" y="338" fill="#52606d" font-size="12">stored once and listed as aliases.</text>
+  <text x="490" y="372" fill="#52606d" font-size="12">Example: 47.3 GB of files in</text>
+  <text x="490" y="390" fill="#52606d" font-size="12">a 9.6 GB pack.</text>
+  <text x="20" y="510" fill="#52606d" font-size="12">Read by versions after preview 393 and bfepack; earlier versions decline it before writing anything.</text>
+</svg>

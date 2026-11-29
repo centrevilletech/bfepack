@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <title>Layout of a one-game .bfepack</title>
+  <rect x="0" y="0" width="760" height="420" fill="#ffffff"/>
+  <text x="20" y="32" font-size="18" font-weight="bold" fill="#1f2933">One-game pack (stored ZIP)</text>
+  <text x="20" y="54" fill="#52606d">format battlefront-eternal-content (2004) or battlefront-eternal-swbf2-content (2005), version 1</text>
+  <rect x="20" y="72" width="440" height="56" rx="6" fill="#fff4e0" stroke="#c77700" stroke-width="2"/>
+  <text x="34" y="96" font-weight="bold" fill="#1f2933">bfe-content-manifest.json</text>
+  <text x="34" y="116" fill="#52606d">first entry: the manifest</text>
+  <rect x="20" y="136" width="440" height="36" rx="6" fill="#eef2f7" stroke="#52606d"/>
+  <text x="34" y="159" fill="#1f2933">.prepare.json  (the game's preparation record)</text>
+  <rect x="20" y="180" width="440" height="36" rx="6" fill="#eef2f7" stroke="#52606d"/>
+  <text x="34" y="203" fill="#1f2933">common/common.json</text>
+  <rect x="20" y="224" width="440" height="36" rx="6" fill="#eef2f7" stroke="#52606d"/>
+  <text x="34" y="247" fill="#1f2933">maps/&lt;id&gt;/map.json, maps/&lt;id&gt;/...</text>
+  <rect x="20" y="268" width="440" height="36" rx="6" fill="#eef2f7" stroke="#52606d"/>
+  <text x="34" y="291" fill="#1f2933">... every stored file, in manifest order</text>
+  <rect x="20" y="320" width="440" height="60" rx="6" fill="#f5f5f5" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+  <text x="34" y="344" fill="#1f2933">central directory (CRC-32 per entry)</text>
+  <text x="34" y="366" fill="#52606d">ZIP64 end record + locator when needed, end record</text>
+  <rect x="490" y="72" width="250" height="232" rx="6" fill="#ffffff" stroke="#c77700" stroke-width="1.5"/>
+  <text x="504" y="96" font-weight="bold" fill="#1f2933">manifest</text>
+  <text x="504" y="120" fill="#1f2933" font-family="Menlo, Consolas, monospace" font-size="12">format, version, created</text>
+  <text x="504" y="140" fill="#1f2933" font-family="Menlo, Consolas, monospace" font-size="12">source: game fingerprints</text>
+  <text x="504" y="160" fill="#1f2933" font-family="Menlo, Consolas, monospace" font-size="12">files: [</text>
+  <text x="514" y="180" fill="#1f2933" font-family="Menlo, Consolas, monospace" font-size="12">path, size, mtime,</text>
+  <text x="514" y="200" fill="#1f2933" font-family="Menlo, Consolas, monospace" font-size="12">sha256</text>
+  <text x="514" y="226" fill="#1f2933" font-family="Menlo, Consolas, monospace" font-size="12">alias: linkTo,</text>
+  <text x="514" y="246" fill="#1f2933" font-family="Menlo, Consolas, monospace" font-size="12">hardlink, same sha256</text>
+  <text x="504" y="266" fill="#1f2933" font-family="Menlo, Consolas, monospace" font-size="12">]</text>
+  <text x="504" y="290" fill="#52606d" font-size="12">aliases have no entry</text>
+  <line x1="460" y1="100" x2="490" y2="100" stroke="#c77700" stroke-width="1.5"/>
+  <text x="490" y="344" fill="#52606d" font-size="12">Every entry is stored (method 0),</text>
+  <text x="490" y="362" fill="#52606d" font-size="12">named in UTF-8 with forward slashes.</text>
+  <text x="20" y="406" fill="#52606d" font-size="12">Read by every Battlefront Eternal version (2004), versions after preview 393 (2005), and bfepack.</text>
+</svg>
