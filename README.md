@@ -1,7 +1,10 @@
 # bfepack
 
 A command line tool and Rust library to pack, unpack, list and verify
-Battlefront Eternal content packs (`.bfepack` files).
+[Battlefront Eternal](https://github.com/centrevilletech/battlefront-eternal)
+(<https://battlefronteternal.com>) content packs (`.bfepack` files) for both
+*Star Wars: Battlefront* (2004) and *Star Wars: Battlefront II* (2005), either
+game alone or both together in one verified ZIP64 pack.
 
 bfepack is maintained by [Josh Lambert](https://joshlambert.xyz/) at
 [Centreville Tech](https://centrevilletech.com).
